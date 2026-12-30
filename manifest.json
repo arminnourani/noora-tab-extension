@@ -1,18 +1,32 @@
 {
   "manifest_version": 3,
-  "name": "داشبورد من | My Dashboard",
-  "description": "داشبورد شخصی با تقویم شمسی، یادداشت، تسک و بوکمارک",
+  "name": "Noora Tab Extension",
   "version": "1.0.0",
+  "description": "A custom Chrome new tab extension",
+
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },
-  "permissions": [
-    "storage",
-    "bookmarks"
-  ],
+
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
-  }
+  },
+
+  "host_permissions": [
+    "https://pnldev.com/*",
+    "https://ipapi.co/*",
+    "https://freeipapi.com/*",
+    "https://api.open-meteo.com/*",
+    "https://translate.googleapis.com/*",
+    "https://api.rss2json.com/*",
+    "https://techcrunch.com/*",
+    "https://venturebeat.com/*",
+    "https://www.theverge.com/*",
+    "https://feeds.arstechnica.com/*",
+    "https://www.searchenginejournal.com/*",
+    "https://searchengineland.com/*",
+    "https://www.socialmediatoday.com/*"
+  ]
 }

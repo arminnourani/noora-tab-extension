@@ -14,7 +14,13 @@
   <div class="bg-blur-2"></div>
   <div class="bg-blur-3"></div>
 
-  <div id="app">
+  <!-- Vertical Viewport Slider (Smooth Slide Down to News) -->
+  <div id="viewport-slider">
+    <div class="slider-track" id="slider-track">
+      
+      <!-- PAGE 1: MAIN DASHBOARD -->
+      <section class="slider-page" id="dashboard-section">
+        <div id="app">
 
     <!-- ===== LEFT COLUMN ===== -->
     <aside class="col col-left">
@@ -114,10 +120,17 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
             بوکمارک‌ها
           </div>
-          <button class="icon-btn" id="add-bookmark-btn" title="افزودن بوکمارک">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          </button>
+          <div class="section-header-actions">
+            <button class="icon-btn" id="add-folder-btn" title="افزودن پوشه جدید">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+            </button>
+            <button class="icon-btn" id="add-bookmark-btn" title="افزودن بوکمارک">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
         </div>
+        <!-- Folder Tabs Bar -->
+        <div class="bookmark-folders-bar" id="bookmark-folders-bar"></div>
         <div class="bookmarks-grid" id="bookmarks-grid"></div>
       </div>
 
@@ -264,6 +277,200 @@
       </div>
     </aside>
   </div>
+      </section>
+
+      <!-- PAGE 2: NEWS SECTION (In the exact same container frame) -->
+      <section class="slider-page" id="news-section">
+        <div class="news-app-container" id="news-app-container">
+          <div class="news-header">
+            <div class="news-header-right">
+              <button class="news-back-btn" id="news-back-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                بازگشت به داشبورد
+              </button>
+              <div class="news-header-titles">
+                <h1 class="news-main-title">
+                  <span>📰</span>
+                  پایگاه اخبار و تازه‌های بین‌المللی
+                </h1>
+                <p class="news-subtitle">جدیدترین اخبار فناوری، هوش مصنوعی و بازاریابی دیجیتال (ترجمه شده به فارسی)</p>
+              </div>
+            </div>
+            <div class="news-header-actions">
+              <span class="news-sync-status" id="news-sync-time">در حال بررسی...</span>
+              <button class="news-refresh-btn" id="news-refresh-btn" title="بروزرسانی زنده اخبار">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                <span>بروزرسانی</span>
+              </button>
+              <button class="news-close-btn" id="news-close-btn" title="بازگشت (Esc)">✕</button>
+            </div>
+          </div>
+
+          <!-- 3-Column News Layout -->
+          <div class="news-columns-wrap">
+            
+            <!-- Column 1: Artificial Intelligence -->
+            <div class="news-col news-col-ai">
+              <div class="news-col-header">
+                <div class="news-col-icon-wrap" style="background: rgba(142, 117, 255, 0.15); color: #8e75ff;">
+                  🤖
+                </div>
+                <div class="news-col-info">
+                  <h2 class="news-col-name">هوش مصنوعی</h2>
+                  <span class="news-col-eng">Artificial Intelligence</span>
+                </div>
+                <span class="news-col-badge" id="badge-ai">...</span>
+              </div>
+              <div class="news-col-sources">
+                <span class="source-tag">TechCrunch AI</span>
+                <span class="source-tag">VentureBeat</span>
+                <span class="source-tag">The Verge</span>
+              </div>
+              <div class="news-feed-list" id="feed-ai"></div>
+            </div>
+
+            <!-- Column 2: Technology -->
+            <div class="news-col news-col-tech">
+              <div class="news-col-header">
+                <div class="news-col-icon-wrap" style="background: rgba(6, 182, 212, 0.15); color: #06b6d4;">
+                  💻
+                </div>
+                <div class="news-col-info">
+                  <h2 class="news-col-name">تکنولوژی و وب</h2>
+                  <span class="news-col-eng">Technology & Web</span>
+                </div>
+                <span class="news-col-badge" id="badge-tech">...</span>
+              </div>
+              <div class="news-col-sources">
+                <span class="source-tag">The Verge</span>
+                <span class="source-tag">Ars Technica</span>
+                <span class="source-tag">TechCrunch</span>
+              </div>
+              <div class="news-feed-list" id="feed-tech"></div>
+            </div>
+
+            <!-- Column 3: Digital Marketing -->
+            <div class="news-col news-col-marketing">
+              <div class="news-col-header">
+                <div class="news-col-icon-wrap" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">
+                  📈
+                </div>
+                <div class="news-col-info">
+                  <h2 class="news-col-name">دیجیتال مارکتینگ و سئو</h2>
+                  <span class="news-col-eng">Digital Marketing & SEO</span>
+                </div>
+                <span class="news-col-badge" id="badge-marketing">...</span>
+              </div>
+              <div class="news-col-sources">
+                <span class="source-tag">Search Engine Journal</span>
+                <span class="source-tag">Search Engine Land</span>
+                <span class="source-tag">Social Media Today</span>
+              </div>
+              <div class="news-feed-list" id="feed-marketing"></div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Vertical Liquid Glass Side Dock -->
+  <nav class="side-dock" id="side-dock" aria-label="ابزارهای سریع">
+    <!-- 1. Live News -->
+    <button class="dock-btn news-floating-btn" id="open-news-btn" title="اخبار زنده" aria-label="اخبار زنده" data-tooltip="اخبار زنده">
+      <span class="news-floating-pulse" aria-hidden="true"></span>
+      <span class="news-floating-icon" aria-hidden="true">
+        <svg class="icon-news" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
+          <path d="M18 14h-8"/>
+          <path d="M15 18h-5"/>
+          <path d="M10 6h8v4h-8V6Z"/>
+        </svg>
+        <svg class="icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m18 15-6-6-6 6"/>
+        </svg>
+      </span>
+    </button>
+
+    <!-- 2. Pomodoro Focus Timer -->
+    <button class="dock-btn" id="dock-pomo-btn" title="تایمر پومودورو" aria-label="تایمر پومودورو" data-tooltip="پومودورو">
+      <svg class="pomo-ring" viewBox="0 0 44 44" aria-hidden="true">
+        <circle class="pomo-ring-bg" cx="22" cy="22" r="20" />
+        <circle class="pomo-ring-progress" id="pomo-ring-progress" cx="22" cy="22" r="20" />
+      </svg>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="13" r="8"/>
+        <path d="M12 9v4l2 2"/>
+        <path d="M9 2h6"/>
+        <path d="M12 2v3"/>
+      </svg>
+    </button>
+
+    <div class="dock-divider" aria-hidden="true"></div>
+
+    <!-- 3. Zen Mode -->
+    <button class="dock-btn" id="dock-zen-btn" title="حالت ذن" aria-label="حالت ذن" data-tooltip="حالت ذن">
+      <svg class="icon-zen-enter" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
+        <path d="M21 8V5a2 2 0 0 0-2-2h-3"/>
+        <path d="M3 16v3a2 2 0 0 0 2 2h3"/>
+        <path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+      </svg>
+      <svg class="icon-zen-exit" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 3v3a2 2 0 0 1-2 2H3"/>
+        <path d="M21 8h-3a2 2 0 0 1-2-2V3"/>
+        <path d="M3 16h3a2 2 0 0 1 2 2v3"/>
+        <path d="M16 21v-3a2 2 0 0 1 2-2h3"/>
+      </svg>
+    </button>
+
+    <!-- 4. Quick Theme Toggle -->
+    <button class="dock-btn" id="dock-theme-btn" title="تغییر تم" aria-label="تغییر تم" data-tooltip="تغییر تم">
+      <svg class="icon-theme-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2"/><path d="M12 20v2"/>
+        <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+        <path d="M2 12h2"/><path d="M20 12h2"/>
+        <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+      </svg>
+      <svg class="icon-theme-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Pomodoro Liquid Glass Popover -->
+  <div class="pomo-popover" id="pomo-popover" role="dialog" aria-label="تایمر پومودورو" style="display:none">
+    <div class="pomo-popover-header">
+      <span class="pomo-title">تایمر تمرکز</span>
+      <button class="pomo-close" id="pomo-close-btn" title="بستن">✕</button>
+    </div>
+    <div class="pomo-modes">
+      <button class="pomo-mode-btn active" data-mode="focus">تمرکز</button>
+      <button class="pomo-mode-btn" data-mode="short">استراحت</button>
+      <button class="pomo-mode-btn" data-mode="long">طولانی</button>
+    </div>
+    <div class="pomo-display-wrap">
+      <div class="pomo-time" id="pomo-time">۲۵:۰۰</div>
+      <div class="pomo-status" id="pomo-status">آماده برای شروع</div>
+    </div>
+    <div class="pomo-controls">
+      <button class="pomo-ctrl-btn pomo-primary" id="pomo-toggle-btn">شروع</button>
+      <button class="pomo-ctrl-btn" id="pomo-reset-btn" title="شروع مجدد">ریست</button>
+    </div>
+  </div>
+
+  <!-- Zen Mode Overlay -->
+  <div class="zen-overlay" id="zen-overlay" aria-hidden="true">
+    <div class="zen-content">
+      <div class="zen-greeting" id="zen-greeting">سلام 👋</div>
+      <div class="zen-clock" id="zen-clock">۰۰:۰۰</div>
+      <div class="zen-date" id="zen-date"></div>
+      <div class="zen-hint">برای خروج Esc یا دکمه حالت ذن را بزنید</div>
+    </div>
+  </div>
 
   <!-- ===== BOOKMARK MODAL ===== -->
   <div class="modal-overlay" id="bookmark-modal" style="display:none">
@@ -282,6 +489,10 @@
           <input id="bm-url" type="url" placeholder="https://example.com" class="form-input" dir="ltr" />
         </div>
         <div class="form-group">
+          <label>پوشه / دسته‌بندی</label>
+          <select id="bm-folder" class="form-input form-select"></select>
+        </div>
+        <div class="form-group">
           <label>ایموجی (اختیاری)</label>
           <input id="bm-emoji" type="text" placeholder="🌐" class="form-input emoji-input" maxlength="4" />
         </div>
@@ -289,6 +500,30 @@
       <div class="modal-footer">
         <button class="btn btn-secondary" id="bm-modal-cancel">انصراف</button>
         <button class="btn btn-primary" id="bm-modal-save">ذخیره</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOLDER MODAL ===== -->
+  <div class="modal-overlay" id="folder-modal" style="display:none">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="folder-modal-title">افزودن پوشه جدید</h3>
+        <button class="modal-close" id="folder-modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>نام پوشه</label>
+          <input id="folder-name-input" type="text" placeholder="مثال: پروژه‌ها، کار، دانشگاه..." class="form-input" />
+        </div>
+        <div class="form-group">
+          <label>آیکون / ایموجی</label>
+          <input id="folder-icon-input" type="text" placeholder="📁" class="form-input emoji-input" maxlength="4" value="📁" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="folder-modal-cancel">انصراف</button>
+        <button class="btn btn-primary" id="folder-modal-save">ذخیره پوشه</button>
       </div>
     </div>
   </div>

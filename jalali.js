@@ -58,7 +58,6 @@ const Jalali = (() => {
     '9/10': { name: 'روز حقوق بشر', holiday: false },
     '9/30': { name: 'شب یلدا — یلدا مبارک 🎉', holiday: false },
     '10/1': { name: 'آغاز دی‌ماه — نخستین روز زمستان', holiday: false },
-    '10/5': { name: 'روز پدر', holiday: false },
     '11/12': { name: 'روز تکنولوژی', holiday: false },
     '11/22': { name: 'پیروزی انقلاب اسلامی ایران', holiday: true },
     '12/5': { name: 'روز بزرگداشت خواجه عبدالله انصاری', holiday: false },
